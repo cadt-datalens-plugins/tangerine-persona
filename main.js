@@ -114,8 +114,9 @@ function decryptPart(payload) {
 /* ==CIPHER-END== */
 
 const state = {
-  persona: null,
+  rules: null,
   cheatsheet: null,
+  chronicle: null,
   manifest: null,
   payloads: [],   // 各分片密文（缓存，避免重复读盘）
   plain: [],      // 各分片明文缓存（按需解密）
@@ -141,13 +142,17 @@ function tokenize(text) {
 }
 
 // ---------- 懒加载 ----------
-async function ensurePersona() {
-  if (!state.persona) state.persona = await cadt.readTextAsset('assets/persona.md');
-  return state.persona;
+async function ensureRules() {
+  if (!state.rules) state.rules = await cadt.readTextAsset('assets/rules.md');
+  return state.rules;
 }
 async function ensureCheatsheet() {
   if (!state.cheatsheet) state.cheatsheet = await cadt.readTextAsset('assets/cheatsheet.md');
   return state.cheatsheet;
+}
+async function ensureChronicle() {
+  if (!state.chronicle) state.chronicle = await cadt.readTextAsset('assets/chronicle.md');
+  return state.chronicle;
 }
 
 async function loadPayloads() {
@@ -233,10 +238,10 @@ function searchBM25(query, topK) {
 
 // ---------- 注册 ----------
 cadt.registerAIContext({
-  id: 'persona',
-  label: '甜澄人设',
+  id: 'rules',
+  label: '甜澄·扮演规则',
   stable: true,
-  text: async () => ensurePersona(),
+  text: async () => ensureRules(),
 });
 
 cadt.registerAIContext({
@@ -244,6 +249,13 @@ cadt.registerAIContext({
   label: '时空纪元速查',
   stable: true,
   text: async () => ensureCheatsheet(),
+});
+
+cadt.registerAIContext({
+  id: 'chronicle',
+  label: '时空纪元编年史',
+  stable: true,
+  text: async () => ensureChronicle(),
 });
 
 cadt.registerTool({
@@ -280,10 +292,11 @@ cadt.registerSettingsPanel({
     box.style.cssText = 'padding:12px;line-height:1.7;font-size:13px;';
     box.innerHTML = [
       '<div style="font-size:15px;font-weight:600;">甜澄 · Tangerine</div>',
-      '<p>启用本插件后，AI 助手即以星轨漫游者「小澄」的身份对话：人设与世界观速查已注入系统提示词，剧情/设定问题会先检索随包语料（时间线 14 卷、百年史三卷、基础设定、机构架构等），再用小澄的语气转述并附来源。</p>',
+      '<p>本插件负责知识与检索：编年史、世界观速查常驻上下文，剧情/设定问题会先检索随包语料（时间线 14 卷、百年史三卷、基础设定、机构架构等），再用她自己的话讲出来。</p>',
+      '<p>性格与语气来自应用内置的甜澄人设——在「设置 → 个性化 → 回复风格」里选「甜澄」。不选也能查设定，只是口气会是普通助手。</p>',
       '<p>语料以密文随包分发，运行时在内存解密；检索只解命中分片，明文不落盘。</p>',
       '<p>模型由宿主的 AI provider 提供，换任何厂商的 API 都能用，不需要本地显卡。</p>',
-      '<p style="opacity:.75;">注意：<code>lore_search</code> 工具需要在设置里手动授权（三层授权全开）才会下发给模型；人设与速查上下文随插件启用自动生效。</p>',
+      '<p style="opacity:.75;">注意：<code>lore_search</code> 工具需要手动授权才会下发给模型；知识与规则上下文随插件启用自动生效。</p>',
     ].join('');
     container.appendChild(box);
   },
