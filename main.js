@@ -117,6 +117,7 @@ const state = {
   rules: null,
   cheatsheet: null,
   chronicle: null,
+  characters: null,
   manifest: null,
   payloads: [],   // 各分片密文（缓存，避免重复读盘）
   plain: [],      // 各分片明文缓存（按需解密）
@@ -153,6 +154,10 @@ async function ensureCheatsheet() {
 async function ensureChronicle() {
   if (!state.chronicle) state.chronicle = await cadt.readTextAsset('assets/chronicle.md');
   return state.chronicle;
+}
+async function ensureCharacters() {
+  if (!state.characters) state.characters = await cadt.readTextAsset('assets/characters.md');
+  return state.characters;
 }
 
 async function loadPayloads() {
@@ -256,6 +261,13 @@ cadt.registerAIContext({
   label: '时空纪元编年史',
   stable: true,
   text: async () => ensureChronicle(),
+});
+
+cadt.registerAIContext({
+  id: 'characters',
+  label: '核心人物：祁邬远·祁顾枫',
+  stable: true,
+  text: async () => ensureCharacters(),
 });
 
 cadt.registerTool({
