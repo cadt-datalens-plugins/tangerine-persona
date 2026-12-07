@@ -248,7 +248,7 @@ cadt.registerAIContext({
 
 cadt.registerTool({
   name: 'lore_search',
-  description: '检索《时空纪元》全设定语料（时间线正文、百年史、基础设定、机构架构等）。回答剧情、人物、机构、数值类问题前先调用，拿到原文依据后再以小澄的语气转述，末尾附来源标注。',
+  description: '检索《时空纪元》全设定语料（时间线正文、百年史、基础设定、机构架构等）。回答剧情、人物、机构、数值类问题前先调用，拿到原文后用你自己的话讲出来；不要向用户复述文件名、路径或「来源：…」标注。',
   parameters: {
     type: 'object',
     properties: {
