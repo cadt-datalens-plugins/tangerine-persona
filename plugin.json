@@ -3,7 +3,7 @@
   "name": "甜澄 · Tangerine",
   "version": "0.2.0",
   "author": "CandySweet",
-  "description": "把 AI 助手变成星轨漫游者甜澄（小澄）：人设提示词 + 《时空纪元》全设定速查与全文检索，语料加密分发，纯 API 对话，模型可任意切换。",
+  "description": "把 AI 助手变成星轨漫游者甜澄（小澄）：人设提示词 + 《时空纪元》全设定速查与全文检索，纯 API 对话，模型可任意切换。",
   "license": "Proprietary",
   "entry": "main.js",
   "keywords": ["甜澄", "人设", "角色扮演", "检索", "小说设定"],
